@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de receitas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1 class="Ch__Conversor"> Conversor Natalino <br> de receitas</h1>
+            <p>Não importa o tamanho da sua família <br> O importante é comemorar junto</p>
+        </header>
+
+        <div class="controls-card">
+            <div class="control-box">
+                <label>A receita original serve:</label>
+                <div class="input-group">
+                    <input type="number" id="base-servings" value="4" min="1">
+                    <span>pessoas</span>
+                </div>
+            </div>
+
+            <div class="conversion-visual">
+                <div class="arrow">➜</div>
+                <div id="multiplier-badge" class="badge">Aguardando</div>
+                <div class="arrow">➜</div>
+            </div>
+
+            <div class="control-box highlight-box">
+                <label>Preciso para:</label>
+                <div class="input-group">
+                    <input type="number" id="target-servings" value="8" min="1">
+                    <span>pessoas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <button id="calc-btn">CALCULAR PRA MINHA FAMÍLIA </button>
+        </div>
+
+        <div class="ingredients-card">
+            
+            <div class="ingredients-header">
+                <span>Base</span>
+                <span></span> <span>Final</span>
+                <span>Un. medida</span>
+                <span>Ingrediente</span>
+            </div>
+
+            <div id="ingredients-list">
+                <div class="ingredient-row">
+                    <input type="number" class="qty-base" value="500">
+                    
+                    <span class="row-arrow">➔</span>
+                    
+                    <span class="qty-result">---</span>
+                    
+                    <input type="text" class="unit" value="g">
+                    <input type="text" class="name" value="Farinha de Trigo">
+                    
+                    <button class="remove-btn" onclick="removeRow(this)">×</button>
+                </div>
+
+                <div class="ingredient-row">
+                    <input type="number" class="qty-base" value="3">
+                    <span class="row-arrow">➔</span>
+                    <span class="qty-result">---</span>
+                    <input type="text" class="unit" value="un">
+                    <input type="text" class="name" value="Ovos">
+                    <button class="remove-btn" onclick="removeRow(this)">×</button>
+                </div>
+            </div>
+            
+            <button id="add-btn" onclick="addIngredient()">+ Adicionar Item</button>
+        </div>
+    </div>
+</body>
+</html>
